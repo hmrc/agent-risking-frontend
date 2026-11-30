@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentriskingfrontend.shared
+package uk.gov.hmrc.agentriskingfrontend.shared.companieshouse
 
 import play.api.libs.json.Format
 import uk.gov.hmrc.agentriskingfrontend.shared.util.JsonFormatsFactory
 
-/** Company Registration Number (Crn)
+/** Company Name as it appears on Companies House
   */
-final case class Crn(value: String)
+final case class CompanyNameOnCompaniesHouse(value: String)
 
-object Crn:
-  given format: Format[Crn] = JsonFormatsFactory.makeValueClassFormat
+object CompanyNameOnCompaniesHouse:
+  given format: Format[CompanyNameOnCompaniesHouse] = JsonFormatsFactory.makeValueClassFormat

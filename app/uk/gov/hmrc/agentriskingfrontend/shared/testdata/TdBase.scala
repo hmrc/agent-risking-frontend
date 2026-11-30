@@ -29,13 +29,13 @@ import uk.gov.hmrc.agentriskingfrontend.shared.amls.AmlsDetails
 import uk.gov.hmrc.agentriskingfrontend.shared.amls.AmlsRegistrationNumber
 import uk.gov.hmrc.agentriskingfrontend.shared.amls.AmlsSupervisoryBodyCode
 import uk.gov.hmrc.agentriskingfrontend.shared.audit.SessionId
-import uk.gov.hmrc.agentriskingfrontend.shared.businessdetails.CompanyProfile
 import uk.gov.hmrc.agentriskingfrontend.shared.businessdetails.FullName
-import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.ChroAddress
 import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.CompaniesHouseDateOfBirth
 import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.CompaniesHouseNameQuery
 import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.CompaniesHouseOfficer
 import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.CompaniesHouseOfficerRole.LlpMember
+import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.CompanyNameOnCompaniesHouse
+import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.Crn
 import uk.gov.hmrc.agentriskingfrontend.shared.individual.*
 import uk.gov.hmrc.agentriskingfrontend.shared.lists.FiveOrLess
 import uk.gov.hmrc.agentriskingfrontend.shared.lists.FiveOrLessOfficers
@@ -119,18 +119,6 @@ trait TdBase { dependencies: (TdTime) =>
   def individualDateOfBirth: LocalDate = LocalDate.of(1980, 1, 1)
   def agentTelephoneNumber = AgentTelephoneNumber(agentTelephoneNumber = telephoneNumber.value, otherAgentTelephoneNumber = None)
 
-  def getCompanyProfile(businessType: BusinessType): CompanyProfile = CompanyProfile(
-    companyNumber = crn,
-    companyName = TdAgencyName.getAgencyName(businessType),
-    dateOfIncorporation = Some(dependencies.dateOfIncorporation),
-    unsanitisedCHROAddress = Some(ChroAddress(
-      address_line_1 = Some("23 Great Portland Street"),
-      address_line_2 = Some("London"),
-      postal_code = Some("W1 8LT"),
-      country = Some("GB")
-    ))
-  )
-
   def postcode: String = "AA1 1AA"
 
   def agentVerifiedEmailAddress = AgentVerifiedEmailAddress(
@@ -198,12 +186,14 @@ trait TdBase { dependencies: (TdTime) =>
 
   def fiveOrLessCompaniesHouseOfficers: FiveOrLessOfficers = FiveOrLessOfficers(
     numberOfCompaniesHouseOfficers = 1,
-    isCompaniesHouseOfficersListCorrect = true
+    crn = crn,
+    companyNameOnCompaniesHouse = CompanyNameOnCompaniesHouse("CH Name")
   )
 
   def twoCompaniesHouseOfficers: FiveOrLessOfficers = FiveOrLessOfficers(
     numberOfCompaniesHouseOfficers = 2,
-    isCompaniesHouseOfficersListCorrect = true
+    crn = crn,
+    companyNameOnCompaniesHouse = CompanyNameOnCompaniesHouse("CH Name")
   )
 
   def sixOrMoreKeyIndividuals: SixOrMore = SixOrMore(
@@ -212,11 +202,15 @@ trait TdBase { dependencies: (TdTime) =>
 
   def sixOrMoreCompaniesHouseOfficers: SixOrMoreOfficers = SixOrMoreOfficers(
     numberOfCompaniesHouseOfficers = 6,
+    crn = crn,
+    companyNameOnCompaniesHouse = CompanyNameOnCompaniesHouse("CH Name"),
     numberOfOfficersResponsibleForTaxMatters = 4
   )
 
   def sixCompaniesHouseOfficersSelectAll: SixOrMoreOfficers = SixOrMoreOfficers(
     numberOfCompaniesHouseOfficers = 6,
+    crn = crn,
+    companyNameOnCompaniesHouse = CompanyNameOnCompaniesHouse("CH Name"),
     numberOfOfficersResponsibleForTaxMatters = 6
   )
 

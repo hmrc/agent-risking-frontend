@@ -12,10 +12,15 @@ timed-out.link = Sign in again
 # Error messages
 wrongCredentialRole.heading = You do not have the correct type of credentials to access this service
 wrongCredentialRole.message = You need to sign in with an account that has administrative rights to access this service.
-notFound.heading = The page could not be found
-notFound.message = The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
-unauthorised.heading = You are not authorised to access this service
+notFound.heading = This page can’t be found
+notFound.message = Please check that you have entered the correct web address.
 missingEnrolment.heading = Your agent credentials do not have the correct enrolment
 missingEnrolment.message = You need to sign in with an agent account that has been enrolled for an Agent Services account to access this service.
-unsupportedAffinityGroup.heading = You are not authorised to access this service
-unsupportedAffinityGroup.message = You need to sign in with Agent credentials to access this service.
+unsupportedAffinityGroupForAgents.heading = You are not authorised to access this service
+unsupportedAffinityGroupForAgents.message = You need to sign in with Agent credentials to access this service.
+unsupportedAffinityGroupForIndividuals.heading = You are not authorised to access this service
+unsupportedAffinityGroupForIndividuals.message = You cannot sign in with an Agent account to access this page, use your personal account instead.
+unsupportedAuthProviderForIndividuals.heading = You are not authorised to access this service
+unsupportedAuthProviderForIndividuals.message = You can only sign in with a personal Government Gateway or One Login For Government account to access these pages.
+
+unauthorised.heading = You are not authorised to access this service

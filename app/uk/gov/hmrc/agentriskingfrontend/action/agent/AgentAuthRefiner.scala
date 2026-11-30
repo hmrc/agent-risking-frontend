@@ -76,7 +76,7 @@ extends RequestAwareLogging:
       case allEnrolments ~ maybeGroupIdentifier ~ credentialRole ~ maybeInternalId ~ maybeCredentials =>
         if isUnsupportedCredentialRole(credentialRole) then
           logger.info(s"Unauthorised because of 'UnsupportedCredentialRole'")
-          Future.successful(Left(errorResults.unauthorised(message = "UnsupportedCredentialRole")))
+          Future.successful(Left(errorResults.wrongCredentialRole()))
         else if isHmrcAsAgentEnrolmentAssignedToUser(allEnrolments) then
           val credentials: Credentials = maybeCredentials.getOrElse(Errors.throwServerErrorException("Retrievals for credentials is missing"))
           Future.successful(Right(
@@ -110,7 +110,7 @@ extends RequestAwareLogging:
       case e: UnsupportedAffinityGroup =>
         logger.info(s"Unauthorised because of '${e.reason}', redirecting to the not agent login page")
         Future.successful(Left(
-          errorResults.unsupportedAffinityGroup()
+          errorResults.unsupportedAffinityGroupForAgents()
         ))
       case e: UnsupportedCredentialRole =>
         logger.info(s"Unauthorised because of '${e.reason}', ${e.toString}")
