@@ -24,3 +24,37 @@ unsupportedAuthProviderForIndividuals.heading = You are not authorised to access
 unsupportedAuthProviderForIndividuals.message = You can only sign in with a personal Government Gateway or One Login For Government account to access these pages.
 
 unauthorised.heading = You are not authorised to access this service
+
+
+
+taskList.status.Incomplete = Incomplete
+taskList.status.Completed = Completed
+taskList.status.CannotStartYet = Cannot start yet
+
+taskList.caption = Account details
+taskList.title = Add information for {0}
+taskList.expiryNotice = You have until <span class="govuk-!-font-weight-bold">{0}</span> to add information and agree to meet the HMRC standard for tax agents.
+taskList.businessDetails.heading = Tell us about your business
+taskList.businessDetails.linkText = About your business
+taskList.contact.heading = How to contact you
+taskList.contact.linkText = Your contact details
+taskList.accountDetails.heading = Business contact details
+taskList.accountDetails.linkText = Confirm business details
+taskList.hmrcStandards.heading = Meet the HMRC standard for agents
+taskList.hmrcStandards.amls.linkText = Anti-money laundering supervision details
+taskList.hmrcStandards.agreement.linkText = HMRC standard for agents
+taskList.lists.heading = Other people who need to support this application
+taskList.lists.details.linkText.Partnership = Partners and other relevant individuals
+taskList.lists.details.linkText.LimitedCompany = Directors and other relevant individuals
+taskList.lists.details.linkText.LimitedLiabilityPartnership = LLP members and other relevant individuals
+taskList.lists.share.linkText.Partnership = Ask all the relevant individuals to sign in
+taskList.lists.share.linkText.LimitedCompany = Ask all the relevant individuals to sign in
+taskList.lists.share.linkText.LimitedLiabilityPartnership = Ask all the relevant individuals to sign in
+taskList.lists.tracking.linkText = Check who has provided their details
+taskList.soleTraderId.heading = Confirm who you are
+taskList.soleTraderId.linkText = Prove your identity
+taskList.soleTraderRepresentative.heading = Get the business owner to support this application
+taskList.soleTraderRepresentative.linkText = Ask the business owner to sign in
+taskList.soleTraderRepresentative.tracking.linkText = Check if they have provided their details
+taskList.declaration.heading = Review and submit application
+taskList.declaration.linkText = Declare and submit

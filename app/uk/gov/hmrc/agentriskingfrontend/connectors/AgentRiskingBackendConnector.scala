@@ -167,4 +167,4 @@ extends Connector:
             )
       .andLogOnFailure("Failed to delete user's Risking Case")
 
-  private val baseUrl: String = appConfig.agentRiskingBackendBaseUrl + "/agent-risking"
+  private val baseUrl: String = appConfig.agentRiskingBackendBaseUrl + "/agent-risking-backend"
