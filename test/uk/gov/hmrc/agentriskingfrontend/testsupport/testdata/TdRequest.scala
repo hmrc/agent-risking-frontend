@@ -64,8 +64,8 @@ trait TdRequest {
       rawRequestLoggedIn,
       (
         dependencies.internalUserId,
-        dependencies.groupId,
-        dependencies.credentials
+        dependencies.credentials,
+        dependencies.arn
       )
     )
 

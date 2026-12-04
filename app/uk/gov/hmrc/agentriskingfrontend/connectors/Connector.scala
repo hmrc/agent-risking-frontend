@@ -60,3 +60,5 @@ extends RequestAwareLogging:
   export uk.gov.hmrc.agentriskingfrontend.util.Errors
   export Errors.getOrThrowExpectedDataMissing
   export uk.gov.hmrc.agentriskingfrontend.util.RequestSupport.given
+  export uk.gov.hmrc.agentriskingfrontend.shared.RiskingCaseFormat.restFormat as riskingCaseRestFormat
+  export uk.gov.hmrc.agentriskingfrontend.shared.individual.IndividualProvidedDetailsFormat.restFormat as individualProvidedDetailsRestFormat

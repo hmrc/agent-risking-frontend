@@ -41,7 +41,7 @@ final case class IndividualProvidedDetails(
   internalUserId: Option[InternalUserId],
   createdAt: Instant,
   providedDetailsState: ProvidedDetailsState,
-  agentApplicationId: RiskingCaseId, // TODO: this is named as per registration field used in Minerva file
+  riskingCaseId: RiskingCaseId,
   individualDateOfBirth: Option[IndividualDateOfBirth] = None,
   telephoneNumber: Option[TelephoneNumber] = None,
   emailAddress: Option[IndividualVerifiedEmailAddress] = None,

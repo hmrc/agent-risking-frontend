@@ -105,6 +105,7 @@ trait TdBase { dependencies: (TdTime) =>
         case GeneralPartnership => generalPartnership
         case SoleTrader => soleTrader
 
+  def riskingCaseReference: RiskingCaseReference = RiskingCaseReference("RISREF123")
   def personReference: PersonReference = PersonReference("1234567890")
   def getAgentBusinessName(businessType: BusinessType): AgentBusinessName = AgentBusinessName(
     agentBusinessName = TdAgencyName.getAgencyName(businessType),

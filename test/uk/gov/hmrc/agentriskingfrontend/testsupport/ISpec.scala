@@ -119,6 +119,9 @@ extends AnyWordSpecLike,
         bind(classOf[IndividualProvidedDetailsIdGenerator]).toInstance(new IndividualProvidedDetailsIdGenerator {
           override def nextIndividualProvidedDetailsId(): IndividualProvidedDetailsId = tdAll.individualProvidedDetailsId
         })
+        bind(classOf[RiskingCaseReferenceGenerator]).toInstance(new RiskingCaseReferenceGenerator {
+          override def generateRiskingCaseReference(): RiskingCaseReference = tdAll.riskingCaseReference
+        })
         bind(classOf[PersonReferenceGenerator]).toInstance(new PersonReferenceGenerator {
           override def generatePersonReference(): PersonReference = tdAll.personReference
         })

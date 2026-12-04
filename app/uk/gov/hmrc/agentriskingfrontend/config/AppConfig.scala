@@ -92,6 +92,8 @@ class AppConfig @Inject() (
   val contactHmrcUrl: String = ConfigHelper.readConfigAsValidUrlString("urls.contact-hmrc", configuration)
   val findLostUtrUrl: String = ConfigHelper.readConfigAsValidUrlString("urls.govuk-find-lost-utr", configuration)
 
+  val daysToSubmit: FiniteDuration = configuration.get[FiniteDuration]("days-to-submit")
+
   object Upscan:
 
     val maxFileSize: ConfigMemorySize = configuration.underlying.getMemorySize("uploads.max-file-size")
