@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 HM Revenue & Customs
+ * Copyright 2025 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,21 +14,14 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentriskingfrontend.shared.businessdetails
+package uk.gov.hmrc.agentriskingfrontend.shared.companieshouse
 
 import play.api.libs.json.Format
-import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingfrontend.shared.Crn
-import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.ChroAddress
+import uk.gov.hmrc.agentriskingfrontend.shared.util.JsonFormatsFactory
 
-import java.time.LocalDate
+/** Company Registration Number (Crn)
+  */
+final case class Crn(value: String)
 
-final case class CompanyProfile(
-  companyNumber: Crn,
-  companyName: String,
-  dateOfIncorporation: Option[LocalDate],
-  unsanitisedCHROAddress: Option[ChroAddress]
-)
-
-object CompanyProfile:
-  given Format[CompanyProfile] = Json.format[CompanyProfile]
+object Crn:
+  given format: Format[Crn] = JsonFormatsFactory.makeValueClassFormat

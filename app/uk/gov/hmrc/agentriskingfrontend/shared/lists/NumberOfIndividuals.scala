@@ -19,6 +19,8 @@ package uk.gov.hmrc.agentriskingfrontend.shared.lists
 import play.api.libs.json.Format
 import play.api.libs.json.Json
 import play.api.libs.json.JsonConfiguration
+import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.Crn
+import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.CompanyNameOnCompaniesHouse
 import uk.gov.hmrc.agentriskingfrontend.shared.util.Errors.getOrThrowExpectedDataMissing
 import uk.gov.hmrc.agentriskingfrontend.shared.util.JsonConfig
 import uk.gov.hmrc.agentriskingfrontend.shared.util.SafeEquals.===
@@ -91,13 +93,16 @@ extends NumberOfIndividuals:
   def numberOfCompaniesHouseOfficers: Int
   def isValid: Boolean
   def totalListSize: Int
+  def crn: Crn
+  def companyNameOnCompaniesHouse: CompanyNameOnCompaniesHouse
 
   def numberOfIndividuals: Int
 
 /** When there less or equal 5, the Applicant has to declare the exact number of all key individuals (partners, directors, owners, etc) */
 final case class FiveOrLessOfficers(
   override val numberOfCompaniesHouseOfficers: Int,
-  isCompaniesHouseOfficersListCorrect: Boolean
+  override val crn: Crn,
+  override val companyNameOnCompaniesHouse: CompanyNameOnCompaniesHouse
 )
 extends NumberOfCompaniesHouseOfficers:
 
@@ -108,6 +113,8 @@ extends NumberOfCompaniesHouseOfficers:
 /** When there are more than 5, the Applicant has to declare how many of those are responsible for tax matters */
 final case class SixOrMoreOfficers(
   override val numberOfCompaniesHouseOfficers: Int,
+  override val crn: Crn,
+  override val companyNameOnCompaniesHouse: CompanyNameOnCompaniesHouse,
   numberOfOfficersResponsibleForTaxMatters: Int
 )
 extends NumberOfCompaniesHouseOfficers:
@@ -127,8 +134,8 @@ object NumberOfCompaniesHouseOfficers:
     numberOfCompaniesHouseOfficers: NumberOfCompaniesHouseOfficers
   ): Boolean =
     numberOfCompaniesHouseOfficers match
-      case a @ FiveOrLessOfficers(_, b) => a.isValid && b
-      case a @ SixOrMoreOfficers(_, _) => a.isValid && listSize === a.totalListSize
+      case a @ FiveOrLessOfficers(_, _, _) => a.isValid
+      case a @ SixOrMoreOfficers(_, _, _, _) => a.isValid && listSize === a.totalListSize
 
   given Format[NumberOfCompaniesHouseOfficers] =
     given Format[FiveOrLessOfficers] = Json.format[FiveOrLessOfficers]

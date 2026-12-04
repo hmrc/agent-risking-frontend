@@ -62,7 +62,7 @@ extends RequestAwareLogging:
     ).apply:
       case cl ~ _ ~ maybeInternalId ~ maybeCredentials ~ maybeAffinityGroup =>
         maybeAffinityGroup match
-          case Some(AffinityGroup.Agent) => Future.successful(Left(errorResults.unauthorised(message = "AgentAffinityGroup")))
+          case Some(AffinityGroup.Agent) => Future.successful(Left(errorResults.unsupportedAffinityGroupForIndividuals()))
           case Some(AffinityGroup.Individual | AffinityGroup.Organisation) =>
             val internalUserId: InternalUserId = maybeInternalId.map(
               InternalUserId.apply
@@ -74,9 +74,8 @@ extends RequestAwareLogging:
                 .add(internalUserId)
                 .add(cl)
             ))
-          case Some(unsupportedAffinityGroup) =>
-            Future.successful(Left(errorResults.unauthorised(message = s"UnsupportedAffinityGroup: $unsupportedAffinityGroup")))
-          case None => Future.successful(Left(errorResults.unauthorised(message = "AffinityGroup missing")))
+          case Some(_: UnsupportedAffinityGroup) => Future.successful(Left(errorResults.unsupportedAffinityGroupForIndividuals()))
+          case _ => Future.successful(Left(errorResults.unauthorised(message = "AffinityGroup missing")))
     .recoverWith: e =>
       Future.successful(Left(recover(e)))
 
@@ -95,7 +94,7 @@ extends RequestAwareLogging:
     ).apply:
       case cl ~ allEnrolments ~ maybeInternalId ~ maybeCredentials ~ maybeAffinityGroup =>
         maybeAffinityGroup match
-          case Some(AffinityGroup.Agent) => Future.successful(Left(errorResults.unauthorised(message = "AgentAffinityGroup")))
+          case Some(AffinityGroup.Agent) => Future.successful(Left(errorResults.unsupportedAffinityGroupForIndividuals()))
           case Some(AffinityGroup.Individual | AffinityGroup.Organisation) =>
             val internalUserId: InternalUserId = maybeInternalId
               .map(InternalUserId.apply)
@@ -110,9 +109,8 @@ extends RequestAwareLogging:
                 .add(getUtr(allEnrolments))
                 .add(getNino(allEnrolments))
             ))
-          case Some(unsupportedAffinityGroup) =>
-            Future.successful(Left(errorResults.unauthorised(message = s"UnsupportedAffinityGroup: $unsupportedAffinityGroup")))
-          case None => Future.successful(Left(errorResults.unauthorised(message = "AffinityGroup missing")))
+          case Some(_: UnsupportedAffinityGroup) => Future.successful(Left(errorResults.unsupportedAffinityGroupForIndividuals()))
+          case _ => Future.successful(Left(errorResults.unauthorised(message = "AffinityGroup missing")))
     .recoverWith: e =>
       Future.successful(Left(recover(e)))
 
@@ -123,10 +121,10 @@ extends RequestAwareLogging:
         Redirect(url = appConfig.signInUri(uri"""${appConfig.thisFrontendBaseUrl + request.uri}""", AffinityGroup.Individual).toString())
       case e: UnsupportedAuthProvider =>
         logger.info(s"Unauthorised because of '${e.reason}', ${e.toString}")
-        errorResults.unauthorised(message = e.reason)
+        errorResults.unsupportedAuthProviderForIndividuals()
       case e: UnsupportedAffinityGroup =>
         logger.info(s"Unauthorised because of '${e.reason}', ${e.toString}")
-        errorResults.unauthorised(message = e.reason)
+        errorResults.unsupportedAffinityGroupForIndividuals()
       case e: AuthorisationException =>
         logger.info(s"Unauthorised because of '${e.reason}', ${e.toString}")
         errorResults.unauthorised(message = e.toString)

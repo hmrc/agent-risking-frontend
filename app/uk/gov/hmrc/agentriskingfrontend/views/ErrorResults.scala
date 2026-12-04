@@ -41,10 +41,17 @@ extends I18nSupport:
     )
   )
 
-  def unsupportedAffinityGroup()(using request: RequestHeader): Result = Unauthorized(
+  def unsupportedAffinityGroupForAgents()(using request: RequestHeader): Result = Unauthorized(
     errorTemplate(
-      heading = Messages("unsupportedAffinityGroup.heading"),
-      message = Messages("unsupportedAffinityGroup.message")
+      heading = Messages("unsupportedAffinityGroupForAgents.heading"),
+      message = Messages("unsupportedAffinityGroupForAgents.message")
+    )
+  )
+
+  def unsupportedAffinityGroupForIndividuals()(using request: RequestHeader): Result = Unauthorized(
+    errorTemplate(
+      heading = Messages("unsupportedAffinityGroupForIndividuals.heading"),
+      message = Messages("unsupportedAffinityGroupForIndividuals.message")
     )
   )
 
@@ -66,5 +73,12 @@ extends I18nSupport:
     errorTemplate(
       heading = Messages("missingEnrolment.heading"),
       message = message.getOrElse(Messages("missingEnrolment.message"))
+    )
+  )
+
+  def unsupportedAuthProviderForIndividuals()(using request: RequestHeader): Result = Unauthorized(
+    errorTemplate(
+      heading = Messages("unsupportedAuthProviderForIndividuals.heading"),
+      message = Messages("unsupportedAuthProviderForIndividuals.message")
     )
   )
