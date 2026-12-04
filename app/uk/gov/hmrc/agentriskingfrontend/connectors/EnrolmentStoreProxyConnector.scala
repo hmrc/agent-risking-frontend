@@ -19,9 +19,9 @@ package uk.gov.hmrc.agentriskingfrontend.connectors
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.Reads
 import play.api.libs.json.__
+import uk.gov.hmrc.agentriskingbackend.shared.Arn
+import uk.gov.hmrc.agentriskingbackend.shared.GroupId
 import uk.gov.hmrc.agentriskingfrontend.config.AppConfig
-import uk.gov.hmrc.agentriskingfrontend.shared.Arn
-import uk.gov.hmrc.agentriskingfrontend.shared.GroupId
 import uk.gov.hmrc.http.client.HttpClientV2
 
 import javax.inject.Inject

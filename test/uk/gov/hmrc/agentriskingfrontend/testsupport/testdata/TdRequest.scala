@@ -19,9 +19,9 @@ package uk.gov.hmrc.agentriskingfrontend.testsupport.testdata
 import play.api.mvc.AnyContent
 import play.api.mvc.Request
 import play.api.test.FakeRequest
-import uk.gov.hmrc.agentriskingfrontend.shared.Nino
-import uk.gov.hmrc.agentriskingfrontend.shared.SaUtr
-import uk.gov.hmrc.agentriskingfrontend.shared.testdata.TdBase
+import uk.gov.hmrc.agentriskingbackend.shared.Nino
+import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
+import uk.gov.hmrc.agentriskingbackend.shared.testdata.TdBase
 import uk.gov.hmrc.agentriskingfrontend.testsupport.testdata.TdSupport.withAuthTokenInSession
 import uk.gov.hmrc.agentriskingfrontend.testsupport.testdata.TdSupport.withRequestId
 import uk.gov.hmrc.agentriskingfrontend.testsupport.testdata.TdSupport.withTrueClientIp
@@ -64,8 +64,8 @@ trait TdRequest {
       rawRequestLoggedIn,
       (
         dependencies.internalUserId,
-        dependencies.groupId,
-        dependencies.credentials
+        dependencies.credentials,
+        dependencies.arn
       )
     )
 

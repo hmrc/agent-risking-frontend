@@ -18,8 +18,8 @@ package uk.gov.hmrc.agentriskingfrontend.models.upscan
 
 import play.api.libs.json.*
 import sttp.model.Uri
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.FileUploadReference
-import uk.gov.hmrc.agentriskingfrontend.shared.util.UriFormat
+import uk.gov.hmrc.agentriskingbackend.shared.upload.FileUploadReference
+import uk.gov.hmrc.agentriskingbackend.shared.util.UriFormat
 
 /** Represents a callback notification request body sent from upscan-notify microsvice containing the outcome of uploaded file processing.
   *

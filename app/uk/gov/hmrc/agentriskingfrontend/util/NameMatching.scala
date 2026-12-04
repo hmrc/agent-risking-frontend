@@ -16,8 +16,8 @@
 
 package uk.gov.hmrc.agentriskingfrontend.util
 
-import uk.gov.hmrc.agentriskingfrontend.shared.lists.IndividualName
-import uk.gov.hmrc.agentriskingfrontend.shared.util.SafeEquals.===
+import uk.gov.hmrc.agentriskingbackend.shared.lists.IndividualName
+import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
 
 object NameMatching {
 

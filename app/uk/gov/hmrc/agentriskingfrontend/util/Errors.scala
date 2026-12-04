@@ -23,7 +23,7 @@ import scala.concurrent.Future
 
 object Errors:
 
-  export uk.gov.hmrc.agentriskingfrontend.shared.util.Errors.*
+  export uk.gov.hmrc.agentriskingbackend.shared.util.Errors.*
 
   inline def throwBadRequestException(message: => String)(using
     logger: RequestAwareLogger,

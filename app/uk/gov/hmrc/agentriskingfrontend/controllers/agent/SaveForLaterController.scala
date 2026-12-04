@@ -20,7 +20,6 @@ import play.api.mvc.Action
 import play.api.mvc.AnyContent
 import play.api.mvc.MessagesControllerComponents
 import uk.gov.hmrc.agentriskingfrontend.action.agent.AgentActions
-import uk.gov.hmrc.agentriskingfrontend.controllers.FrontendControllerBase
 import uk.gov.hmrc.agentriskingfrontend.views.html.agent.SaveForLaterPage
 
 import javax.inject.Inject
@@ -32,7 +31,7 @@ class SaveForLaterController @Inject() (
   actions: AgentActions,
   saveForLaterPage: SaveForLaterPage
 )
-extends FrontendControllerBase(mcc):
+extends FrontendController(mcc, actions):
 
   def show: Action[AnyContent] = actions
     .authorised:

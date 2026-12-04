@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.stubs
 
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import com.github.tomakehurst.wiremock.client.WireMock.*
-import uk.gov.hmrc.agentriskingfrontend.shared.SaUtr
+import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker
 
 object AgentAssuranceStubs {

@@ -17,6 +17,7 @@
 package uk.gov.hmrc.agentriskingfrontend.controllers
 // scalafix:off DisableSyntax
 
+import uk.gov.hmrc.agentriskingfrontend.controllers.agent.ReverseSaveForLaterController
 import uk.gov.hmrc.agentriskingfrontend.controllers.routes as rootRoutes
 import uk.gov.hmrc.agentriskingfrontend.controllers.agent.routes as agentRoutes
 
@@ -26,4 +27,6 @@ object AppRoutes:
   val SignOutController: ReverseSignOutController = rootRoutes.SignOutController
 
   object agent:
-    val SaveForLaterController = agentRoutes.SaveForLaterController
+
+    val SaveForLaterController: ReverseSaveForLaterController = agentRoutes.SaveForLaterController
+    val TaskListController = agentRoutes.TaskListController

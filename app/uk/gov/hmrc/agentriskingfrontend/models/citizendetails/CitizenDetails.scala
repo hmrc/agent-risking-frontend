@@ -16,8 +16,7 @@
 
 package uk.gov.hmrc.agentriskingfrontend.models.citizendetails
 
-import uk.gov.hmrc.agentriskingfrontend.shared.SaUtr
-
+import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
 import java.time.LocalDate
 
 final case class CitizenDetails(

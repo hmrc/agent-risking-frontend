@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.agentriskingfrontend.util
 
-import uk.gov.hmrc.agentriskingfrontend.shared.util.StringExtensions.canonicalise
+import uk.gov.hmrc.agentriskingbackend.shared.util.StringExtensions.canonicalise
 
 import scala.util.matching.Regex
 

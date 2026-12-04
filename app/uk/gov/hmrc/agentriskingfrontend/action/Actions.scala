@@ -20,8 +20,8 @@ import play.api.mvc.*
 import play.api.mvc.Results.Redirect
 import uk.gov.hmrc.agentriskingfrontend.controllers.AppRoutes
 import uk.gov.hmrc.agentriskingfrontend.forms.helpers.SubmissionHelper
-import uk.gov.hmrc.agentriskingfrontend.shared.GroupId
-import uk.gov.hmrc.agentriskingfrontend.shared.InternalUserId
+import uk.gov.hmrc.agentriskingbackend.shared.GroupId
+import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
 import uk.gov.hmrc.auth.core.retrieve.Credentials
 
 import scala.concurrent.ExecutionContext

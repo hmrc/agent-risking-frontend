@@ -23,8 +23,8 @@ import play.api.mvc.Results.*
 import sttp.model.Uri.UriContext
 import uk.gov.hmrc.agentriskingfrontend.action.RequestWithDataCt
 import uk.gov.hmrc.agentriskingfrontend.config.AppConfig
-import uk.gov.hmrc.agentriskingfrontend.shared.GroupId
-import uk.gov.hmrc.agentriskingfrontend.shared.InternalUserId
+import uk.gov.hmrc.agentriskingbackend.shared.Arn
+import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
 import uk.gov.hmrc.agentriskingfrontend.util.Errors
 import uk.gov.hmrc.agentriskingfrontend.util.RequestAwareLogging
 import uk.gov.hmrc.agentriskingfrontend.util.RequestSupport.hc
@@ -55,12 +55,12 @@ extends RequestAwareLogging:
     request: RequestWithDataCt[ContentType, Data]
   )(
     using
+    Arn AbsentIn Data,
     Credentials AbsentIn Data,
-    GroupId AbsentIn Data,
     InternalUserId AbsentIn Data
   ): Future[Either[Result, RequestWithDataCt[
     ContentType,
-    InternalUserId *: GroupId *: Credentials *: Data
+    InternalUserId *: Credentials *: Arn *: Data
   ]]] =
     given RequestWithDataCt[ContentType, Data] = request
     af.authorised(
@@ -68,23 +68,28 @@ extends RequestAwareLogging:
         and AffinityGroup.Agent
     ).retrieve(
       Retrievals.allEnrolments
-        and Retrievals.groupIdentifier
         and Retrievals.credentialRole
         and Retrievals.internalId
         and Retrievals.credentials
     ).apply:
-      case allEnrolments ~ maybeGroupIdentifier ~ credentialRole ~ maybeInternalId ~ maybeCredentials =>
+      case allEnrolments ~ credentialRole ~ maybeInternalId ~ maybeCredentials =>
         if isUnsupportedCredentialRole(credentialRole) then
           logger.info(s"Unauthorised because of 'UnsupportedCredentialRole'")
           Future.successful(Left(errorResults.wrongCredentialRole()))
-        else if isHmrcAsAgentEnrolmentAssignedToUser(allEnrolments) then
+        else if hmrcAsAgentEnrolmentAssignedToUser(allEnrolments).isDefined
+        then
+          val arn: Arn = Arn(
+            hmrcAsAgentEnrolmentAssignedToUser(allEnrolments)
+              .getOrElse(Errors.throwServerErrorException("Retrievals for HMRC-AS-AGENT enrolment is missing"))
+              .getIdentifier("AgentReferenceNumber")
+              .getOrElse(Errors.throwServerErrorException("Retrievals for AgentReferenceNumber is missing"))
+              .value
+          )
           val credentials: Credentials = maybeCredentials.getOrElse(Errors.throwServerErrorException("Retrievals for credentials is missing"))
           Future.successful(Right(
             request
+              .add[Arn](arn)
               .add(credentials)
-              .add(maybeGroupIdentifier
-                .map(GroupId.apply)
-                .getOrElse(Errors.throwServerErrorException("Retrievals for group identifier is missing")))
               .add(
                 maybeInternalId
                   .map(InternalUserId.apply)
@@ -127,9 +132,9 @@ extends RequestAwareLogging:
           )
         ))
 
-  private def isHmrcAsAgentEnrolmentAssignedToUser[A](allEnrolments: Enrolments) = allEnrolments
+  private def hmrcAsAgentEnrolmentAssignedToUser[A](allEnrolments: Enrolments): Option[Enrolment] = allEnrolments
     .getEnrolment(appConfig.hmrcAsAgentEnrolment.key)
-    .exists(_.isActivated)
+    .filter(_.isActivated)
 
   private def isUnsupportedCredentialRole[A](maybeCredentialRole: Option[CredentialRole])(using request: RequestHeader) =
     @nowarn

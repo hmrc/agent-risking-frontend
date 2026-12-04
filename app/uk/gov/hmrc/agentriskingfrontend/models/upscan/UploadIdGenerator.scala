@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentriskingfrontend.models.upscan
 
 import org.bson.types.ObjectId
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.UploadId
+import uk.gov.hmrc.agentriskingbackend.shared.upload.UploadId
 
 class UploadIdGenerator:
   def nextUploadId(): UploadId = UploadId(ObjectId.get().toHexString)

@@ -21,8 +21,8 @@ import com.github.tomakehurst.wiremock.matching.StringValuePattern
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import play.api.http.Status
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingfrontend.shared.GroupId
-import uk.gov.hmrc.agentriskingfrontend.shared.InternalUserId
+import uk.gov.hmrc.agentriskingbackend.shared.GroupId
+import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
 import uk.gov.hmrc.agentriskingfrontend.testsupport.testdata.TdAll
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker
 

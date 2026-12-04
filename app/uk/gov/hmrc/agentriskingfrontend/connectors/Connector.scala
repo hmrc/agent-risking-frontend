@@ -16,6 +16,8 @@
 
 package uk.gov.hmrc.agentriskingfrontend.connectors
 
+import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseFormat
+import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualProvidedDetailsFormat
 import uk.gov.hmrc.agentriskingfrontend.util.RequestAwareLogging
 
 trait Connector
@@ -60,3 +62,5 @@ extends RequestAwareLogging:
   export uk.gov.hmrc.agentriskingfrontend.util.Errors
   export Errors.getOrThrowExpectedDataMissing
   export uk.gov.hmrc.agentriskingfrontend.util.RequestSupport.given
+  export RiskingCaseFormat.restFormat as riskingCaseRestFormat
+  export IndividualProvidedDetailsFormat.restFormat as individualProvidedDetailsRestFormat
