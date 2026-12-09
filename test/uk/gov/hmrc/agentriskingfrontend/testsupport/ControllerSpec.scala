@@ -17,6 +17,7 @@
 package uk.gov.hmrc.agentriskingfrontend.testsupport
 
 import play.api.libs.ws.WSResponse
+import uk.gov.hmrc.agentriskingfrontend.repository.BusinessPartnerRecordSessionStore
 
 class ControllerSpec
 extends ISpec,
@@ -33,3 +34,11 @@ extends ISpec,
     val COMPLETED = "Completed"
     val INCOMPLETE = "Incomplete"
     val CANNOT_START_YET = "Cannot start yet"
+
+  /** Delete the BPR session record after each test to ensure tests are independent and don't interfere with each other.
+    */
+  val businessPartnerRecordSessionStore: BusinessPartnerRecordSessionStore = app.injector.instanceOf[BusinessPartnerRecordSessionStore]
+
+  override def afterEach(): Unit =
+    businessPartnerRecordSessionStore.delete().futureValue
+    super.afterEach()

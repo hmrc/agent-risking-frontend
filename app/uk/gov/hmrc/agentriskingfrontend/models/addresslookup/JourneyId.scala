@@ -18,8 +18,8 @@ package uk.gov.hmrc.agentriskingfrontend.models.addresslookup
 
 import play.api.libs.json.Format
 import play.api.mvc.QueryStringBindable
-import uk.gov.hmrc.agentriskingfrontend.shared.util.JsonFormatsFactory
-import uk.gov.hmrc.agentriskingfrontend.shared.util.ValueClassBinder
+import uk.gov.hmrc.agentriskingbackend.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.agentriskingbackend.shared.util.ValueClassBinder
 
 /** Journey id for use in the Address Lookup Frontend integrated frontend journey
   */

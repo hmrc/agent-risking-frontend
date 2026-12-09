@@ -13,3 +13,5 @@ GET         /time-out                                                  uk.gov.hm
 GET         /timed-out                                                 uk.gov.hmrc.agentriskingfrontend.controllers.SignOutController.timedOut(signBackInUrl: RedirectUrl)
 
 GET         /agent/save-for-later            uk.gov.hmrc.agentriskingfrontend.controllers.agent.SaveForLaterController.show
+
+GET         /agent/task-list                  uk.gov.hmrc.agentriskingfrontend.controllers.agent.TaskListController.show

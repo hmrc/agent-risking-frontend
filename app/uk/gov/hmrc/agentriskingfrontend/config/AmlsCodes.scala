@@ -18,8 +18,8 @@ package uk.gov.hmrc.agentriskingfrontend.config
 
 import com.google.inject.Inject
 import com.google.inject.Singleton
-import uk.gov.hmrc.agentriskingfrontend.shared.amls.AmlsName
-import uk.gov.hmrc.agentriskingfrontend.shared.amls.AmlsSupervisoryBodyCode
+import uk.gov.hmrc.agentriskingbackend.shared.amls.AmlsName
+import uk.gov.hmrc.agentriskingbackend.shared.amls.AmlsSupervisoryBodyCode
 
 @Singleton
 class AmlsCodes @Inject() ():

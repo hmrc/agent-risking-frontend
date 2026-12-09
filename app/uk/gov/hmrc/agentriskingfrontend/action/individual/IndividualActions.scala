@@ -17,14 +17,14 @@
 package uk.gov.hmrc.agentriskingfrontend.action.individual
 
 import play.api.mvc.*
+import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
+import uk.gov.hmrc.agentriskingbackend.shared.Nino
+import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
 import uk.gov.hmrc.agentriskingfrontend.action.ActionBuilders.refineFutureEither
 import uk.gov.hmrc.agentriskingfrontend.action.ActionBuilders.refineUnion
 import uk.gov.hmrc.agentriskingfrontend.action.ActionBuildersWithData
 import uk.gov.hmrc.agentriskingfrontend.action.RequestWithDataCt
 import uk.gov.hmrc.agentriskingfrontend.action.individual.IndividualAuthRefiner
-import uk.gov.hmrc.agentriskingfrontend.shared.InternalUserId
-import uk.gov.hmrc.agentriskingfrontend.shared.Nino
-import uk.gov.hmrc.agentriskingfrontend.shared.SaUtr
 import uk.gov.hmrc.agentriskingfrontend.util.RequestAwareLogging
 import uk.gov.hmrc.auth.core.ConfidenceLevel
 import uk.gov.hmrc.auth.core.retrieve.Credentials

@@ -20,8 +20,8 @@ import com.github.tomakehurst.wiremock.client.WireMock as wm
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import play.api.http.Status
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingfrontend.shared.Arn
-import uk.gov.hmrc.agentriskingfrontend.shared.GroupId
+import uk.gov.hmrc.agentriskingbackend.shared.Arn
+import uk.gov.hmrc.agentriskingbackend.shared.GroupId
 import uk.gov.hmrc.agentriskingfrontend.connectors.EnrolmentStoreProxyConnector
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker
 

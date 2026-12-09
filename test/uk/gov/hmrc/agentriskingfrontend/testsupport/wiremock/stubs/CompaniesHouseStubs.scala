@@ -20,7 +20,7 @@ import com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo
 import com.github.tomakehurst.wiremock.client.WireMock.urlMatching
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingfrontend.shared.companieshouse.CompaniesHouseOfficerRole
+import uk.gov.hmrc.agentriskingbackend.shared.companieshouse.CompaniesHouseOfficerRole
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker
 
 import java.net.URLEncoder

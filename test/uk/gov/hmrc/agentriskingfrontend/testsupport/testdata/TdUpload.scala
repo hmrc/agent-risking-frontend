@@ -21,10 +21,10 @@ import play.api.libs.json.JsValue
 import play.api.libs.json.Json
 import sttp.model.Uri
 import sttp.model.Uri.UriContext
-import uk.gov.hmrc.agentriskingfrontend.shared.testdata.TdBase
-import uk.gov.hmrc.agentriskingfrontend.shared.testdata.TdTime
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.FileUploadReference
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.UploadId
+import uk.gov.hmrc.agentriskingbackend.shared.testdata.TdBase
+import uk.gov.hmrc.agentriskingbackend.shared.testdata.TdTime
+import uk.gov.hmrc.agentriskingbackend.shared.upload.FileUploadReference
+import uk.gov.hmrc.agentriskingbackend.shared.upload.UploadId
 import uk.gov.hmrc.agentriskingfrontend.models.upscan.ErrorDetails
 import uk.gov.hmrc.agentriskingfrontend.models.upscan.Upload
 import uk.gov.hmrc.agentriskingfrontend.models.upscan.UploadEventDetails

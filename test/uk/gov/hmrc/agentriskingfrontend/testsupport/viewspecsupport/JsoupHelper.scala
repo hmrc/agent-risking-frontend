@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentriskingfrontend.testsupport.viewspecsupport
 
 import org.scalactic.source.Position
-import uk.gov.hmrc.agentriskingfrontend.shared.util.SafeEquals.===
+import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
 
 object JsoupHelper:
 

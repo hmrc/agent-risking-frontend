@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.agentriskingfrontend.testsupport.testdata
 
-import uk.gov.hmrc.agentriskingfrontend.shared.testdata.TestOnlyData
+import uk.gov.hmrc.agentriskingbackend.shared.testdata.TestOnlyData
 
 object TdAll:
   val tdAll: TdAll = new TdAll {}
@@ -39,5 +39,4 @@ trait TdAll
 extends TestOnlyData,
   TdUpload,
   TdRequest:
-  object testData:
-    val one: String = "one"
+  object testData

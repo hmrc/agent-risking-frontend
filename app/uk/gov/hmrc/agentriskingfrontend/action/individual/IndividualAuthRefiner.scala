@@ -21,11 +21,11 @@ import com.google.inject.Singleton
 import play.api.mvc.*
 import play.api.mvc.Results.*
 import sttp.model.Uri.UriContext
+import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
+import uk.gov.hmrc.agentriskingbackend.shared.Nino as ModelNino
+import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
 import uk.gov.hmrc.agentriskingfrontend.action.individual.IndividualActions.*
 import uk.gov.hmrc.agentriskingfrontend.config.AppConfig
-import uk.gov.hmrc.agentriskingfrontend.shared.InternalUserId
-import uk.gov.hmrc.agentriskingfrontend.shared.Nino as ModelNino
-import uk.gov.hmrc.agentriskingfrontend.shared.SaUtr
 import uk.gov.hmrc.agentriskingfrontend.util.Errors
 import uk.gov.hmrc.agentriskingfrontend.util.RequestAwareLogging
 import uk.gov.hmrc.agentriskingfrontend.util.RequestSupport.hc

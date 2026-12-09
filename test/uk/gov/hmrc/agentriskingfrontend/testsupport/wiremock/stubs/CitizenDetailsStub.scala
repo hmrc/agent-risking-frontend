@@ -19,8 +19,8 @@ package uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.stubs
 import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingfrontend.shared.Nino
-import uk.gov.hmrc.agentriskingfrontend.shared.SaUtr
+import uk.gov.hmrc.agentriskingbackend.shared.Nino
+import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker
 
 object CitizenDetailsStub:

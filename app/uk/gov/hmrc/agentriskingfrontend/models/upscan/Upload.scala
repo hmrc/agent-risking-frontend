@@ -19,9 +19,9 @@ package uk.gov.hmrc.agentriskingfrontend.models.upscan
 import play.api.libs.json.Format
 import play.api.libs.json.Json
 import play.api.libs.json.OFormat
-import uk.gov.hmrc.agentriskingfrontend.shared.InternalUserId
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.FileUploadReference
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.UploadId
+import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
+import uk.gov.hmrc.agentriskingbackend.shared.upload.FileUploadReference
+import uk.gov.hmrc.agentriskingbackend.shared.upload.UploadId
 
 import java.time.Instant
 

@@ -57,7 +57,6 @@ class AppConfig @Inject() (
 
   val emailVerificationBaseUrl: String = servicesConfig.baseUrl("email-verification")
   val emailVerificationFrontendBaseUrl: String = ConfigHelper.readConfigAsValidUrlString("urls.email-verification-frontend", configuration)
-  val agentAssuranceBaseUrl: String = servicesConfig.baseUrl("agent-assurance")
 
   val injectEmailVerificationPasscodesPage: Boolean = configuration
     .getOptional[Boolean]("inject-email-verification-passcodes-page")
@@ -91,6 +90,8 @@ class AppConfig @Inject() (
   val companiesHouseUrl: String = ConfigHelper.readConfigAsValidUrlString("urls.companies-house", configuration)
   val contactHmrcUrl: String = ConfigHelper.readConfigAsValidUrlString("urls.contact-hmrc", configuration)
   val findLostUtrUrl: String = ConfigHelper.readConfigAsValidUrlString("urls.govuk-find-lost-utr", configuration)
+
+  val daysToSubmit: FiniteDuration = configuration.get[FiniteDuration]("days-to-submit")
 
   object Upscan:
 

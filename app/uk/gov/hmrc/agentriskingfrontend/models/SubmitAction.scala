@@ -17,8 +17,8 @@
 package uk.gov.hmrc.agentriskingfrontend.models
 
 import play.api.libs.json.Format
-import uk.gov.hmrc.agentriskingfrontend.shared.util.JsonFormatsFactory
-import uk.gov.hmrc.agentriskingfrontend.shared.util.SafeEquals.===
+import uk.gov.hmrc.agentriskingbackend.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
 
 enum SubmitAction:
 

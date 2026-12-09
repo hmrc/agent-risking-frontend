@@ -19,7 +19,7 @@ package uk.gov.hmrc.agentriskingfrontend.testsupport.viewspecsupport
 import org.jsoup.nodes.Element
 import org.jsoup.select.Elements
 import org.scalactic.source.Position
-import uk.gov.hmrc.agentriskingfrontend.shared.util.SafeEquals.=!=
+import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.=!=
 import uk.gov.hmrc.agentriskingfrontend.testsupport.RichMatchers.*
 import uk.gov.hmrc.agentriskingfrontend.testsupport.viewspecsupport.JsoupHelper.*
 

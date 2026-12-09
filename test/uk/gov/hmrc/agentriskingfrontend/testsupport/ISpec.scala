@@ -28,15 +28,20 @@ import play.api.inject.guice.GuiceableModule
 import play.api.test.DefaultTestServerFactory
 import play.api.test.TestServerFactory
 import play.core.server.ServerConfig
-import uk.gov.hmrc.agentriskingfrontend.shared.amls.AmlsName
-import uk.gov.hmrc.agentriskingfrontend.shared.amls.AmlsSupervisoryBodyCode
-import uk.gov.hmrc.agentriskingfrontend.shared.individual.IndividualProvidedDetailsId
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.UploadId
-import uk.gov.hmrc.agentriskingfrontend.shared.*
+import uk.gov.hmrc.agentriskingbackend.shared.LinkId
+import uk.gov.hmrc.agentriskingbackend.shared.LinkIdGenerator
+import uk.gov.hmrc.agentriskingbackend.shared.PersonReference
+import uk.gov.hmrc.agentriskingbackend.shared.PersonReferenceGenerator
+import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseReference
+import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseReferenceGenerator
+import uk.gov.hmrc.agentriskingbackend.shared.amls.AmlsName
+import uk.gov.hmrc.agentriskingbackend.shared.amls.AmlsSupervisoryBodyCode
+import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualProvidedDetailsId
+import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualProvidedDetailsIdGenerator
+import uk.gov.hmrc.agentriskingbackend.shared.upload.UploadId
 import uk.gov.hmrc.agentriskingfrontend.config.AmlsCodes
 import uk.gov.hmrc.agentriskingfrontend.config.CsvLoader
 import uk.gov.hmrc.agentriskingfrontend.models.upscan.UploadIdGenerator
-import uk.gov.hmrc.agentriskingfrontend.shared.individual.IndividualProvidedDetailsIdGenerator
 import uk.gov.hmrc.agentriskingfrontend.testsupport.testdata.TdAll
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.WireMockSupport
 
@@ -51,7 +56,6 @@ extends AnyWordSpecLike,
   GuiceOneServerPerSuite,
   WireMockSupport:
 
-//  override implicit val patienceConfig: PatienceConfig = PatienceConfig(timeout = scaled(Span(3, Seconds)), interval = scaled(Span(300, Millis)))
   private val testServerPort = ISpec.testServerPort
   val thisFrontendBaseUrl: String = ISpec.thisFrontendBaseUrl
 
@@ -83,7 +87,6 @@ extends AnyWordSpecLike,
       "microservice.services.upscan-initiate.port" -> WireMockSupport.port,
       "microservice.services.citizen-details.port" -> WireMockSupport.port,
       "microservice.services.address-lookup-frontend.port" -> WireMockSupport.port,
-      "microservice.services.agent-assurance.port" -> WireMockSupport.port,
       "play.http.router" -> "testOnlyDoNotUseInAppConf.Routes",
       "auditing.consumer.baseUri.port" -> WireMockSupport.port,
       "auditing.enabled" -> false,
@@ -110,14 +113,14 @@ extends AnyWordSpecLike,
         bind(classOf[LinkIdGenerator]).toInstance(new LinkIdGenerator {
           override def nextLinkId(): LinkId = tdAll.linkId
         })
-        bind(classOf[RiskingCaseIdGenerator]).toInstance(new RiskingCaseIdGenerator {
-          override def nextRiskingCaseId(): RiskingCaseId = tdAll.riskingCaseId
-        })
         bind(classOf[UploadIdGenerator]).toInstance(new UploadIdGenerator {
           override def nextUploadId(): UploadId = tdAll.uploadId
         })
         bind(classOf[IndividualProvidedDetailsIdGenerator]).toInstance(new IndividualProvidedDetailsIdGenerator {
           override def nextIndividualProvidedDetailsId(): IndividualProvidedDetailsId = tdAll.individualProvidedDetailsId
+        })
+        bind(classOf[RiskingCaseReferenceGenerator]).toInstance(new RiskingCaseReferenceGenerator {
+          override def generateRiskingCaseReference(): RiskingCaseReference = tdAll.riskingCaseReference
         })
         bind(classOf[PersonReferenceGenerator]).toInstance(new PersonReferenceGenerator {
           override def generatePersonReference(): PersonReference = tdAll.personReference

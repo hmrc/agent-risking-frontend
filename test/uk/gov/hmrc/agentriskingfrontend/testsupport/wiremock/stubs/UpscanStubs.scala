@@ -19,8 +19,8 @@ package uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.stubs
 import com.github.tomakehurst.wiremock.client.WireMock as wm
 import com.github.tomakehurst.wiremock.client.WireMock.equalToJson
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.FileUploadReference
-import uk.gov.hmrc.agentriskingfrontend.shared.upload.UploadId
+import uk.gov.hmrc.agentriskingbackend.shared.upload.FileUploadReference
+import uk.gov.hmrc.agentriskingbackend.shared.upload.UploadId
 import uk.gov.hmrc.agentriskingfrontend.testsupport.ISpec
 import uk.gov.hmrc.agentriskingfrontend.testsupport.testdata.TdAll
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker

@@ -37,6 +37,7 @@ lazy val microservice = Project("agent-risking-frontend", file("."))
   .settings(PlayKeys.playDefaultPort := playPort)
   .settings(
     TwirlKeys.templateImports ++= Seq(
+      "uk.gov.hmrc.agentriskingfrontend.config.AppConfig",
       "uk.gov.hmrc.agentriskingfrontend.controllers.AppRoutes",
       "uk.gov.hmrc.govukfrontend.views.html.components._",
       "uk.gov.hmrc.hmrcfrontend.views.html.components._"
