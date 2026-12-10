@@ -14,6 +14,7 @@
  * limitations under the License.
  *@
 
+@import play.twirl.api.Html
 @import uk.gov.hmrc.agentriskingbackend.shared.RiskingCase
 @import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.=!=
 @import uk.gov.hmrc.agentriskingfrontend.models.TaskListStatus
@@ -115,9 +116,12 @@
     suppressBackLink = true
 ) {
 
+  <h2 class="govuk-caption-l">
+    @messages(s"$key.caption")
+  </h2>
     <h1 class="govuk-heading-l">@title</h1>
     @govukInsetText(InsetText(
-        content = Text(messages(s"$key.expiryNotice", dueDate))
+        content = HtmlContent(messages(s"$key.expiryNotice", dueDate))
     ))
 
     <h2 class="govuk-heading-m">@messages(s"$key.accountDetails.heading")</h2>
