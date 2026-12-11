@@ -29,6 +29,7 @@ import uk.gov.hmrc.agentriskingfrontend.action.ActionBuilders.refineUnion
 import uk.gov.hmrc.agentriskingfrontend.action.ActionBuildersWithData
 import uk.gov.hmrc.agentriskingfrontend.action.RequestWithDataCt
 import uk.gov.hmrc.agentriskingfrontend.config.AppConfig
+import uk.gov.hmrc.agentriskingfrontend.controllers.AppRoutes
 import uk.gov.hmrc.agentriskingfrontend.services.agent.RiskingCaseService
 import uk.gov.hmrc.agentriskingfrontend.services.BusinessPartnerRecordService
 import uk.gov.hmrc.agentriskingbackend.shared.util.Errors.getOrThrowExpectedDataMissing
@@ -77,7 +78,7 @@ extends RequestAwareLogging:
                 logger.info(
                   "[AgentActions.getRiskingCaseInProgress] Redirecting to capture business type as risking case found is not a RiskingCaseWithBusinessType."
                 )
-                Redirect(appConfig.asaDashboardUrl)
+                Redirect(AppRoutes.agent.BusinessTypeController.show.url)
           case None =>
             logger.info("[AgentActions.getRiskingCaseInProgress] Redirecting to ASA dashboard because no risking case exists for the agent.")
             Redirect(appConfig.asaDashboardUrl)

@@ -17,6 +17,13 @@
 package uk.gov.hmrc.agentriskingfrontend.testsupport.testdata
 
 import uk.gov.hmrc.agentriskingbackend.shared.testdata.TestOnlyData
+import uk.gov.hmrc.agentriskingbackend.shared.BusinessType
+import uk.gov.hmrc.agentriskingbackend.shared.BusinessType.SoleTrader
+import uk.gov.hmrc.agentriskingbackend.shared.BusinessPartnerRecordResponse
+import uk.gov.hmrc.agentriskingbackend.shared.BusinessType.LimitedCompany
+import uk.gov.hmrc.agentriskingbackend.shared.BusinessType.Partnership
+import uk.gov.hmrc.agentriskingbackend.shared.DesBusinessAddress
+import uk.gov.hmrc.agentriskingbackend.shared.lists.IndividualName
 
 object TdAll:
   val tdAll: TdAll = new TdAll {}
@@ -38,5 +45,69 @@ object TdAll:
 trait TdAll
 extends TestOnlyData,
   TdUpload,
+  TdRiskingCaseTime,
+  TdRiskingCaseSeed,
+  TdRiskingCaseWithBusinessType,
   TdRequest:
+
   object testData
+
+  def agencyNameBase = "ABC Accounting"
+
+  object TdAgencyName:
+
+    val limitedCompany = s"$agencyNameBase LC"
+    val limitedPartnership = s"$agencyNameBase LP"
+    val llp = s"$agencyNameBase LLP"
+    val scottishLimitedPartnership = s"$agencyNameBase SLP"
+    val scottishPartnership = s"$agencyNameBase SP"
+    val generalPartnership = s"$agencyNameBase GP"
+    val soleTrader = s"$agencyNameBase ST"
+
+    def getAgencyName(businessType: BusinessType): String =
+      businessType match
+        case LimitedCompany => limitedCompany
+        case Partnership.LimitedPartnership => limitedPartnership
+        case Partnership.LimitedLiabilityPartnership => llp
+        case Partnership.ScottishLimitedPartnership => scottishLimitedPartnership
+        case Partnership.ScottishPartnership => scottishPartnership
+        case Partnership.GeneralPartnership => generalPartnership
+        case SoleTrader => soleTrader
+
+  def individualName: IndividualName = IndividualName("John Doe")
+
+  def bprPrimaryTelephoneNumber: String = "(+44) 78714743399"
+
+  def bprEmailAddress: String = "bpr@example.com"
+
+  def bprRegisteredAddress: DesBusinessAddress = DesBusinessAddress(
+    addressLine1 = "Registered Line 1",
+    addressLine2 = Some("Registered Line 2"),
+    addressLine3 = None,
+    addressLine4 = None,
+    postalCode = Some("AB1 2CD"),
+    countryCode = "GB"
+  )
+
+  def getBusinessPartnerRecordResponse(businessType: BusinessType): BusinessPartnerRecordResponse =
+    businessType match
+      case SoleTrader =>
+        BusinessPartnerRecordResponse(
+          organisationName = None,
+          agentReferenceNumber = None,
+          individualName = Some(individualName.value),
+          address = bprRegisteredAddress,
+          primaryPhoneNumber = Some(bprPrimaryTelephoneNumber),
+          emailAddress = Some(bprEmailAddress),
+          isAnAsaAgent = false
+        )
+      case _ =>
+        BusinessPartnerRecordResponse(
+          organisationName = Some(TdAgencyName.getAgencyName(businessType)),
+          agentReferenceNumber = None,
+          individualName = None,
+          address = bprRegisteredAddress,
+          primaryPhoneNumber = Some(bprPrimaryTelephoneNumber),
+          emailAddress = Some(bprEmailAddress),
+          isAnAsaAgent = false
+        )
