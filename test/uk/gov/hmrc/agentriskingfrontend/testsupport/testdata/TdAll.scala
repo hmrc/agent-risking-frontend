@@ -19,6 +19,7 @@ package uk.gov.hmrc.agentriskingfrontend.testsupport.testdata
 import uk.gov.hmrc.agentriskingbackend.shared.testdata.TestOnlyData
 import uk.gov.hmrc.agentriskingbackend.shared.BusinessType
 import uk.gov.hmrc.agentriskingbackend.shared.BusinessType.SoleTrader
+import uk.gov.hmrc.agentriskingbackend.shared.BusinessType.IsNotSoleTrader
 import uk.gov.hmrc.agentriskingbackend.shared.BusinessPartnerRecordResponse
 import uk.gov.hmrc.agentriskingbackend.shared.BusinessType.LimitedCompany
 import uk.gov.hmrc.agentriskingbackend.shared.BusinessType.Partnership
@@ -101,7 +102,7 @@ extends TestOnlyData,
           emailAddress = Some(bprEmailAddress),
           isAnAsaAgent = false
         )
-      case _ =>
+      case _: IsNotSoleTrader =>
         BusinessPartnerRecordResponse(
           organisationName = Some(TdAgencyName.getAgencyName(businessType)),
           agentReferenceNumber = None,

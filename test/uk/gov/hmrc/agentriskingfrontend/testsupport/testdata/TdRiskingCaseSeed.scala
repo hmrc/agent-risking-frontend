@@ -16,16 +16,11 @@
 
 package uk.gov.hmrc.agentriskingfrontend.testsupport.testdata
 
-import uk.gov.hmrc.agentriskingbackend.shared.Arn
-import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseReference
 import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseSeed
 import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseState
 import uk.gov.hmrc.agentriskingbackend.shared.testdata.TdBase
 
 trait TdRiskingCaseSeed { dependencies: (TdBase & TdRiskingCaseTime) =>
-
-  def nextRiskingCaseReference: RiskingCaseReference = RiskingCaseReference("RISREF234")
-  def arnOfAnotherAgent: Arn = Arn("TARN0000002")
 
   object riskingCaseSeed:
 
@@ -35,16 +30,6 @@ trait TdRiskingCaseSeed { dependencies: (TdBase & TdRiskingCaseTime) =>
       createdAt = dependencies.riskingCaseCreatedAt,
       riskingCaseState = RiskingCaseState.Started,
       riskingSubmissionDueDate = dependencies.riskingSubmissionDueDate
-    )
-
-  object nextRiskingCaseSeed:
-
-    val afterStarted: RiskingCaseSeed = RiskingCaseSeed(
-      riskingCaseReference = dependencies.nextRiskingCaseReference,
-      arn = dependencies.arn,
-      createdAt = dependencies.nextRiskingCaseCreatedAt,
-      riskingCaseState = RiskingCaseState.Started,
-      riskingSubmissionDueDate = dependencies.nextRiskingSubmissionDueDate
     )
 
 }
