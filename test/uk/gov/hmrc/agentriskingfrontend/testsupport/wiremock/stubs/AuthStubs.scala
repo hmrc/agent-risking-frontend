@@ -21,7 +21,6 @@ import com.github.tomakehurst.wiremock.matching.StringValuePattern
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import play.api.http.Status
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingbackend.shared.GroupId
 import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
 import uk.gov.hmrc.agentriskingfrontend.testsupport.testdata.TdAll
 import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker
@@ -29,13 +28,66 @@ import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.StubMaker
 object AuthStubs {
 
   def stubAuthorise(
-    responseBody: String = responseBodyAsCleanAgent()
+    responseBody: String = responseBodyForAsaAgent()
   ): StubMapping = StubMaker.make(
     httpMethod = StubMaker.HttpMethod.POST,
     urlPattern = wm.urlMatching("/auth/authorise"),
     requestBody = Some(expectedRequestBodyAgent),
     responseStatus = Status.OK,
     responseBody = responseBody
+  )
+
+  def verifyAuthorise(count: Int = 1): Unit = StubMaker.verify(
+    httpMethod = StubMaker.HttpMethod.POST,
+    urlPattern = wm.urlMatching("/auth/authorise"),
+    count = count
+  )
+
+  def responseBodyForAsaAgent(internalUserId: InternalUserId = TdAll.tdAll.internalUserId): String =
+    // language=JSON
+    s"""
+       {
+         "affinityGroup": "Agent",
+         "allEnrolments": [
+           {
+             "key": "HMRC-AS-AGENT",
+             "identifiers": [
+               {
+                 "key": "AgentReferenceNumber",
+                 "value": "${TdAll.tdAll.arn.value}"
+               }
+             ],
+             "state": "Activated"
+           }
+         ],
+         "credentialRole": "User",
+         "internalId": "${internalUserId.value}",
+         "optionalCredentials": {"providerId":"cred-id-12345","providerType":"GovernmentGateway"}
+       }
+       """
+
+  private val expectedRequestBodyAgent: StringValuePattern = wm.equalToJson(
+    // language=JSON
+    """
+    {
+      "authorise": [
+        {
+          "authProviders": [
+            "GovernmentGateway"
+          ]
+        },
+        {
+          "affinityGroup": "Agent"
+        }
+      ],
+      "retrieve": [
+        "allEnrolments",
+        "credentialRole",
+        "internalId",
+        "optionalCredentials"
+      ]
+    }
+    """
   )
 
   def stubAuthoriseAgentAffinityOnly(
@@ -45,12 +97,6 @@ object AuthStubs {
     urlPattern = wm.urlMatching("/auth/authorise"),
     responseStatus = Status.OK,
     responseBody = responseBody
-  )
-
-  def verifyAuthorise(count: Int = 1): Unit = StubMaker.verify(
-    httpMethod = StubMaker.HttpMethod.POST,
-    urlPattern = wm.urlMatching("/auth/authorise"),
-    count = count
   )
 
   def stubAuthoriseIndividual(
@@ -72,23 +118,6 @@ object AuthStubs {
     responseStatus = Status.OK,
     responseBody = responseBody
   )
-
-  def responseBodyAsCleanAgent(
-    internalUserId: InternalUserId = TdAll.tdAll.internalUserId,
-    groupId: GroupId = TdAll.tdAll.groupId
-  ): String =
-    // language=JSON
-    s"""
-       |{
-       |  "authorisedEnrolments": [],
-       |  "allEnrolments": [],
-       |  "credentialRole": "User",
-       |  "groupIdentifier": "${groupId.value}",
-       |  "agentInformation": {},
-       |  "internalId": "${internalUserId.value}",
-       |  "optionalCredentials": {"providerId":"cred-id-12345","providerType":"GovernmentGateway"}
-       |}
-       |""".stripMargin
 
   private def responseBodyAsIndividual(
     internalUserId: InternalUserId = TdAll.tdAll.internalUserId
@@ -140,31 +169,6 @@ object AuthStubs {
         "optionalCredentials"
       )
     ).toString
-  )
-
-  private val expectedRequestBodyAgent: StringValuePattern = wm.equalToJson(
-    // language=JSON
-    """
-      |{
-      |  "authorise": [
-      |    {
-      |      "authProviders": [
-      |        "GovernmentGateway"
-      |      ]
-      |    },
-      |    {
-      |      "affinityGroup": "Agent"
-      |    }
-      |  ],
-      |  "retrieve": [
-      |    "allEnrolments",
-      |    "groupIdentifier",
-      |    "credentialRole",
-      |    "internalId",
-      |    "optionalCredentials"
-      |  ]
-      |}
-      |""".stripMargin
   )
 
   def stubStrideAuth: StubMapping = StubMaker.make(

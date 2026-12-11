@@ -16,32 +16,21 @@
 
 package uk.gov.hmrc.agentriskingfrontend.controllers
 
-import org.scalatest.matchers.should.Matchers
-import org.scalatest.wordspec.AnyWordSpec
-import org.scalatestplus.play.guice.GuiceOneAppPerSuite
-import play.api.Application
-import play.api.http.Status
-import play.api.test.FakeRequest
-import play.api.test.Helpers._
-import play.api.inject.guice.GuiceApplicationBuilder
+import play.api.libs.ws.DefaultBodyReadables.*
+import play.api.libs.ws.WSResponse
+import uk.gov.hmrc.agentriskingfrontend.testsupport.ControllerSpec
+import uk.gov.hmrc.agentriskingfrontend.testsupport.wiremock.stubs.AuthStubs
 
 class StartControllerSpec
-extends AnyWordSpec
-with Matchers
-with GuiceOneAppPerSuite:
-
-  override def fakeApplication(): Application = new GuiceApplicationBuilder()
-    .build()
-
-  private val fakeRequest = FakeRequest("GET", "/")
-  private val controller = app.injector.instanceOf[StartController]
+extends ControllerSpec:
 
   "GET /" should:
-    "return 200" in:
-      val result = controller.landing(fakeRequest)
-      status(result) shouldBe Status.OK
-
-    "return HTML" in:
-      val result = controller.landing(fakeRequest)
-      contentType(result) shouldBe Some("text/html")
-      charset(result) shouldBe Some("utf-8")
+    "redirect to the agent task list" in:
+      AuthStubs.stubAuthorise()
+      val response: WSResponse = get("/")
+      response.status shouldBe Status.SEE_OTHER
+      response.body[String] shouldBe ""
+      response.header(
+        "Location"
+      ).value shouldBe AppRoutes.agent.TaskListController.show.url
+      AuthStubs.verifyAuthorise()
