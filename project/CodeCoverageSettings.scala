@@ -11,10 +11,11 @@ object CodeCoverageSettings {
     "prod.*",
     ".*Routes.*",
     "testOnlyDoNotUseInAppConf.*",
-    "uk.gov.hmrc.agentriskingfrontend.testonly.*"
+    "uk.gov.hmrc.agentriskingfrontend.testonly.*",
+    "uk.gov.hmrc.agentriskingbackend.shared"
   )
 
-  val settings: Seq[Setting[_]] = Seq(
+  val settings: Seq[Setting[?]] = Seq(
     ScoverageKeys.coverageExcludedPackages := excludedPackages.mkString(","),
     ScoverageKeys.coverageMinimumStmtTotal := 90,
     ScoverageKeys.coverageFailOnMinimum := false,

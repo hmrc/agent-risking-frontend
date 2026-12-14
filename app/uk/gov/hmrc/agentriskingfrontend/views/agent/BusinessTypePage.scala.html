@@ -1,0 +1,81 @@
+@*
+ * Copyright 2025 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.agentriskingfrontend.models.BusinessTypeAnswer
+@import uk.gov.hmrc.agentriskingfrontend.forms.agent.BusinessTypeSessionForm
+@import uk.gov.hmrc.agentriskingfrontend.views.html.Layout
+@import uk.gov.hmrc.govukfrontend.views.html.components.implicits.RichRadios
+
+@this(
+        layout: Layout,
+        govukRadios: GovukRadios,
+        formWithCSRF: FormWithCSRF,
+        govukButton: GovukButton
+)
+
+@(
+        form: Form[BusinessTypeAnswer])(implicit
+        request: RequestHeader,
+        messages: Messages
+)
+
+@key = @{
+    BusinessTypeSessionForm.key
+}
+@title = @{messages(s"$key.title")}
+@layout(
+    pageTitle = title,
+    maybeForm = Some(form)
+) {
+    <h2 class="govuk-caption-l">@messages("about-your-business.title")</h2>
+    @formWithCSRF(action = AppRoutes.agent.BusinessTypeController.show) {
+        @govukRadios(Radios(
+            fieldset = Some(Fieldset(
+                legend = Some(Legend(
+                    content = Text(title),
+                    isPageHeading = true,
+                    classes = "govuk-fieldset__legend--l"
+                ))
+            )),
+            items = Seq(
+                RadioItem(
+                    content = Text(messages(s"$key.${BusinessTypeAnswer.SoleTrader.toString}")),
+                    value = Some(BusinessTypeAnswer.SoleTrader.toString)
+                ),
+                RadioItem(
+                    content = Text(messages(s"$key.${BusinessTypeAnswer.LimitedCompany.toString}")),
+                    value = Some(BusinessTypeAnswer.LimitedCompany.toString)
+                ),
+                RadioItem(
+                    content = Text(messages(s"$key.${BusinessTypeAnswer.PartnershipType.toString}")),
+                    value = Some(BusinessTypeAnswer.PartnershipType.toString)
+                ),
+                RadioItem(
+                    divider = Some(messages("common.or"))
+                ),
+                RadioItem(
+                    content = Text(messages(s"$key.${BusinessTypeAnswer.Other.toString}")),
+                    value = Some(BusinessTypeAnswer.Other.toString)
+                )
+            )
+        ).withFormField(form(key)))
+
+        @govukButton(Button(
+            content = Text(messages("common.continue")),
+            preventDoubleClick = Some(true)
+        ))
+    }
+}

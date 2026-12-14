@@ -20,7 +20,6 @@ import play.api.mvc.Action
 import play.api.mvc.AnyContent
 import play.api.mvc.MessagesControllerComponents
 import uk.gov.hmrc.agentriskingfrontend.action.agent.AgentActions
-import uk.gov.hmrc.agentriskingfrontend.views.html.HelloWorldPage
 
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -28,16 +27,12 @@ import javax.inject.Singleton
 @Singleton
 class StartController @Inject() (
   mcc: MessagesControllerComponents,
-  actions: AgentActions,
-  helloWorldPage: HelloWorldPage
+  actions: AgentActions
 )
 extends FrontendControllerBase(mcc):
 
-  // we should be able to use this controller method to work out where a user should be, but for now we will just show the hello world page
-  def landing: Action[AnyContent] = Action:
+  // individuals should not use this endpoint - they require a uri component for link id in all of their journeys
+  // agents using this endpoint should be redirected to the task list controller which will work out where they need to be
+  def landing: Action[AnyContent] = actions.authorised:
     implicit request =>
-      Ok(helloWorldPage())
-
-  def anySignedInPage: Action[AnyContent] = actions.authorised:
-    implicit request =>
-      Ok(helloWorldPage())
+      Redirect(AppRoutes.agent.TaskListController.show.url)
