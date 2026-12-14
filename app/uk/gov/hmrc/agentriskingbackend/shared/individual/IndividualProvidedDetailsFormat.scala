@@ -19,7 +19,7 @@ package uk.gov.hmrc.agentriskingbackend.shared.individual
 import play.api.libs.json.Format
 import play.api.libs.json.Json
 import play.api.libs.json.OFormat
-import uk.gov.hmrc.agentriskingbackend.shared.util.RestDateFormats
+import uk.gov.hmrc.common.shared.util.RestDateFormats
 
 import java.time.Instant
 

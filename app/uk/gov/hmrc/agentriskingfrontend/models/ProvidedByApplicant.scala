@@ -24,7 +24,7 @@ import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualNino
 import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualProvidedDetailsId
 import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualSaUtr
 import uk.gov.hmrc.agentriskingbackend.shared.lists.IndividualName
-import uk.gov.hmrc.agentriskingbackend.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
 
 /** Individual record as provided by the agent. This final case class represents the data entered by an agent that can be used to hydrate the
   * IndividualProvidedDetails record for the given _id.

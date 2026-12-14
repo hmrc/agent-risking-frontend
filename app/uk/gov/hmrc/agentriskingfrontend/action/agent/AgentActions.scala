@@ -32,8 +32,8 @@ import uk.gov.hmrc.agentriskingfrontend.config.AppConfig
 import uk.gov.hmrc.agentriskingfrontend.controllers.AppRoutes
 import uk.gov.hmrc.agentriskingfrontend.services.agent.RiskingCaseService
 import uk.gov.hmrc.agentriskingfrontend.services.BusinessPartnerRecordService
-import uk.gov.hmrc.agentriskingbackend.shared.util.Errors.getOrThrowExpectedDataMissing
-import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 import uk.gov.hmrc.agentriskingfrontend.util.RequestAwareLogging
 import uk.gov.hmrc.auth.core.retrieve.Credentials
 
