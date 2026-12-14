@@ -1,6 +1,21 @@
 # Overview agent-risking-frontend
 
-When owners of agent services accounts are required to provide up to date information about their business, this service is used to collect that information and pass it to the agent-risking-backend for risking.
+When owners of agent services accounts are required to provide up to date information about their business, this service
+is used to collect that information and pass it to the agent-risking-backend for risking.
+
+# Shared code
+
+This repository participates in the following shared packages;
+
+* `app/uk/gov/hmrc/agentriskingbackend/shared` - shared code for agent-registration and agent-registration-frontend
+* `app/uk/gov/hmrc/common/shared` - shared code for common functionality
+
+## Important
+
+The `agent-registration-risking` repository is the source of truth for the shared code. It is the **developer's
+responsibility** to synchronize any changes with `agent-risking-frontend` and `agent-risking-backend` to
+prevent integration issues. For more information, see [Syncing shared
+files](https://github.com/hmrc/agent-registration-risking/blob/-/README.md#syncing-shared-files).
 
 # Running the Service
 
@@ -19,6 +34,7 @@ To start/stop these dependent services, use the Service Manager commands:
 sm2 --start AGENT_RISKING_ALL \
 && sm2 -s
 ```
+
 ```bash
 sm2 -stop-all \
 && sm2 -s
@@ -66,4 +82,5 @@ sbt> clean test
 
 ### License
 
-This code is open source software licensed under the [Apache 2.0 License]("http://www.apache.org/licenses/LICENSE-2.0.html").
+This code is open source software licensed under
+the [Apache 2.0 License]("http://www.apache.org/licenses/LICENSE-2.0.html").
