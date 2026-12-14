@@ -18,9 +18,9 @@ package uk.gov.hmrc.agentriskingfrontend.forms.formatters
 
 import play.api.data.FormError
 import play.api.data.format.Formatter
-import uk.gov.hmrc.agentriskingbackend.shared.util.EnumValues
-import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
-import uk.gov.hmrc.agentriskingbackend.shared.util.SealedObjects
+import uk.gov.hmrc.common.shared.util.EnumValues
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SealedObjects
 
 import scala.annotation.nowarn
 import scala.reflect.ClassTag

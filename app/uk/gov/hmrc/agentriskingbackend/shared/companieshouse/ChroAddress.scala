@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentriskingbackend.shared.companieshouse
 
 import play.api.libs.json.Format
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingbackend.shared.util.StringExtensions.*
+import uk.gov.hmrc.common.shared.util.StringExtensions.*
 
 /** As returned to GRS by Companies House as the Companies House Registered Office (CHRO) address can contain care_of, po_box and premises fields which are not
   * part of the standard AgentCorrespondenceAddress model we subscribe agents with so when we map ChroAddress to a value string, compatible with

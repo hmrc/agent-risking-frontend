@@ -23,8 +23,8 @@ import uk.gov.hmrc.agentriskingbackend.shared.UserRole
 import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualProvidedDetails
 import uk.gov.hmrc.agentriskingbackend.shared.individual.ProvidedDetailsState
 import uk.gov.hmrc.agentriskingbackend.shared.lists.NumberOfIndividuals
-import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.=!=
-import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.=!=
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 extension (riskingCase: RiskingCaseWithBusinessType)
 

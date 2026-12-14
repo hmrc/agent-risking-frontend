@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentriskingbackend.shared
 
 import play.api.libs.json.Format
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingbackend.shared.util.StringExtensions.replaceCommasWithSpaces
+import uk.gov.hmrc.common.shared.util.StringExtensions.replaceCommasWithSpaces
 
 //TODO: rename to HipBusinessAddress when DES connector replaced with HIP connector
 
