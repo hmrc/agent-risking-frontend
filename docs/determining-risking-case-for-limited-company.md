@@ -28,6 +28,8 @@ BE-->>FE: 200 OK with BusinessPartnerRecord
 FE-->>FE: Is BPR.organisationType == CorporateBody or Not Specified
 FE->>U: Render Business Type question page
 U->>FE: POST /agent-risking/select-business-type with businessType=LimitedCompany
+FE->>U: Render User Role question page
+U->>FE: POST /agent-risking/user-role with userRole=Director | Authorised
 FE->>BE: POST /agent-risking/risking-case with RiskingCaseForLimitedCompany plus AgentUser.internalUserId
 BE-->>FE: 200 OK with RiskingCaseForLimitedCompany
 FE->>U: Render task list for limited company

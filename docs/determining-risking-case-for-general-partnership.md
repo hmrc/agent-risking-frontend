@@ -23,6 +23,8 @@ BE-->>FE: 200 OK with BusinessPartnerRecord
 FE-->>FE: Is BPR.organisationType == Partnership or Not Specified
 FE->>U: Render Business Type question page
 U->>FE: POST /agent-risking/select-business-type with businessType=GeneralPartnership
+FE->>U: Render User Role question page
+U->>FE: POST /agent-risking/user-role with userRole=Partner | Authorised
 FE->>BE: POST /agent-risking/risking-case with RiskingCaseForGeneralPartnership plus AgentUser.internalUserId
 BE-->>FE: 200 OK with RiskingCaseForGeneralPartnership
 FE->>U: Render task list for general partnership
