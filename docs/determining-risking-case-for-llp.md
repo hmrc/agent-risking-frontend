@@ -21,6 +21,8 @@ BE->>HIP: GET /business-partner-record/utr/${riskingCaseSeed.utr}
 HIP-->>BE: 200 OK with BusinessPartnerRecord
 BE-->>FE: 200 OK with BusinessPartnerRecord
 FE-->>FE: reads BPR.organisationType == LLP
+FE->>U: Render User Role question page
+U->>FE: POST /agent-risking/user-role with userRole=Member | Authorised
 FE->>BE: POST /agent-risking/risking-case inc RiskingCaseForLLP plus AgentUser.internalUserId
 BE-->>FE: 200 OK with RiskingCaseForLLP
 FE->>U: Render task list for LLP
