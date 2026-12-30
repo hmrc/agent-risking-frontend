@@ -18,15 +18,19 @@ package uk.gov.hmrc.agentriskingfrontend.testsupport.testdata
 
 import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseSeed
 import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseState
+import uk.gov.hmrc.agentriskingbackend.shared.Utr
 import uk.gov.hmrc.agentriskingbackend.shared.testdata.TdBase
 
 trait TdRiskingCaseSeed { dependencies: (TdBase & TdRiskingCaseTime) =>
+
+  def utr: Utr = Utr("1234567895")
 
   object riskingCaseSeed:
 
     val afterStarted: RiskingCaseSeed = RiskingCaseSeed(
       riskingCaseReference = dependencies.riskingCaseReference,
       arn = dependencies.arn,
+      utr = dependencies.utr,
       createdAt = dependencies.riskingCaseCreatedAt,
       riskingCaseState = RiskingCaseState.Started,
       riskingSubmissionDueDate = dependencies.riskingSubmissionDueDate
